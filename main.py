@@ -45,7 +45,7 @@ class User(UserBase, table=True):
     # __tablename__ = "users"
     
     id: int | None = Field(default=None, primary_key=True)
-    members: list["Member"] = Relationship(back_populates="Member")
+    members: list["Member"] = Relationship(back_populates="user")
 
 class UserPublic(UserBase):
     id: int
