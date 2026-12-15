@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select
-from typing import Optional, Annotated, Query, List
+from typing import Optional, Annotated, List
 from fastapi import Query
 from app.models import UserORM, MemberORM, WeightORM
 from datetime import datetime
