@@ -1,21 +1,23 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, EmailStr
+from datetime import datetime
 
 class MemberBase(BaseModel):
-    name: str = Field(index=True)
-    birth_date: str = Field(default=None, index=True)
-    height: float = Field(default=None, index=True)
-    target_weight: float = Field(default=None, index=True)
+    name: str 
+    birth_date: datetime 
+    height: float 
+    target_weight: float 
     
     
 class MemberPublic(MemberBase):
     id: int
     user_id: int
+    
+    
 
 class MemberCreate(MemberBase):
-    user_id: int = Field(gt=0)
+    user_id: int
+    
+
 
 class MemberUpdate(MemberBase):
-    name: str = None
-    birth_date: str = None
-    height: float = None
-    target_weight: float = None
+    pass

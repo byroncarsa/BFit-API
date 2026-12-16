@@ -58,7 +58,7 @@ def create_weight(weight: WeightCreate, db: Session = Depends(get_db)):
 # Update Weight
 @router.put("/{weight_id}", response_model=WeightPublic)
 def update_weight(
-    weight_id: Annotated[int, Path(title="El id del weight a editar", ge= 1)], 
+    weight_id: Annotated[int, Path(title="The ID of the weight to edit", ge= 1)], 
     data: WeightUpdate,
     db: Session = Depends(get_db)
 ):  
