@@ -1,9 +1,9 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from typing import Optional, Annotated, List
+from pydantic import EmailStr
 from fastapi import Query
 from app.models import UserORM, MemberORM, WeightORM
-from datetime import datetime
 
 class UserRepository:
     def __init__(self, db: Session):
@@ -25,12 +25,11 @@ class UserRepository:
         return users
 
 
-    def creat_user(self, name: str, email: str, password_hashed: str, created_at: datetime) -> UserORM:
+    def creat_user(self, name: str, email: EmailStr, password_hashed: str) -> UserORM:
         user = UserORM(
             name = name,
             email = email,
-            password_hashed = password_hashed,
-            created_at = created_at
+            password_hashed = password_hashed
         ) 
         self.db.add(user)
         self.db.flush()
@@ -41,9 +40,6 @@ class UserRepository:
     def update_user(self, user: UserORM, updates: dict) -> UserORM:
         for key, value in updates.items():
             setattr(user, key, value)
-        
-        # self.db.add(user)
-        # self. db.refresh(user)
         return user
         
     

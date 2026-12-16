@@ -3,7 +3,7 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from app.core.db import get_db
-from .schemas import (UserPublic, UserCreate, UserUpdate, UserBase)
+from .schemas import (UserPublic, UserCreate, UserUpdate)
 from .repository import UserRepository
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -20,7 +20,7 @@ def read_users(
     return items
 
 
-# Read Id User
+# Read User
 @router.get("/{user_id}", response_model=UserPublic)
 def read_user(
     user_id: Annotated[int, Path(title="Id of user to find", ge=1)], 
@@ -41,11 +41,10 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
     repository = UserRepository(db)
     
     try:
-        post = repository.creat_user(
+        user = repository.creat_user(
             name = user.name,
             email = user.email,
-            password_hashed = user.password_hashed,
-            created_at = user.created_at
+            password_hashed = user.password_hashed
         )
         
         db.commit()
@@ -73,10 +72,6 @@ def update_user(
     
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
-    
-    
-    for key, value in updates.items():
-        setattr(user, key, value)
     
     try:
         updates = data.model_dump(exclude_unset=True)

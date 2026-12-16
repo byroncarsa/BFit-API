@@ -14,9 +14,9 @@ class MemberORM(Base):
     
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
-    birth_date: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    birth_date: Mapped[datetime] = mapped_column(DateTime, nullable=False)
     height: Mapped[float] = mapped_column(Float, nullable=False)
-    target_weight: Mapped[float] = mapped_column(Float, nullable=False)
+    target_weight: Mapped[float] = mapped_column(Float, nullable=True)
     
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     user: Mapped["UserORM"] = relationship(back_populates="members")

@@ -1,24 +1,20 @@
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict, EmailStr
 from datetime import datetime
 
 class UserBase(BaseModel):
-    name: str = Field(index=True)
-    email: str = Field(default=None, index=True)
-    password_hashed: str = Field(default=None, index=True)
-    created_at: datetime = Field(default=None, index=True)
-    model_config = ConfigDict(from_attributes=True)
+    name: str 
+    email: EmailStr 
     
     
 class UserPublic(UserBase):
     id: int
+    created_at: datetime
     model_config = ConfigDict(from_attributes=True)
     
     
 class UserCreate(UserBase):
-    pass
+    password_hashed: str
+    
 
 class UserUpdate(UserBase):
-    name: str = None
-    email: str = None
-    password_hashed: str = None
-    created_at: datetime = None
+    pass

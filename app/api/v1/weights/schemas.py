@@ -1,16 +1,17 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict
+from datetime import datetime
 
 class WeightBase(BaseModel):
-    weight: float = Field(index=True)
-    date: str = Field(default=None, index=True)
+    weight: float
+    measured_on: datetime
     
 class WeightPublic(WeightBase):
     id: int
     member_id: int
+    model_config = ConfigDict(from_attributes=True)
 
 class WeightCreate(WeightBase):
-    member_id: int = Field(gt=0)
+    member_id: int
 
 class WeightUpdate(WeightBase):
-    weight: float = None
-    date: str = None
+    pass
