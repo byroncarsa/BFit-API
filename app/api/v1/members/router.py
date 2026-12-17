@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.core.db import get_db
 from .schemas import (MemberPublic, MemberCreate, MemberUpdate)
 from .repository import MemberRepository
+from app.core.security import get_current_user
 
 router = APIRouter(prefix="/members", tags=["members"])
 
@@ -35,9 +36,31 @@ def read_member(
     return MemberPublic.model_validate(member, from_attributes=True)
     
     
+# # Create Member
+# @router.post("", response_model=MemberPublic, status_code=status.HTTP_201_CREATED)
+# def create_member(member: MemberCreate, db: Session = Depends(get_db)):
+#     repository = MemberRepository(db)
+    
+#     try:
+#         member = repository.create_member(
+#             name = member.name,
+#             birth_date = member.birth_date,
+#             height = member.height,
+#             target_weight = member.target_weight,
+#             user_id = member.user_id
+#         )
+        
+#         db.commit()
+#         db.refresh(member)
+#         return member
+#     except SQLAlchemyError:
+#         db.rollback()
+#         raise HTTPException(status_code=500, detail="Error creating the member")
+    
+
 # Create Member
 @router.post("", response_model=MemberPublic, status_code=status.HTTP_201_CREATED)
-def create_member(member: MemberCreate, db: Session = Depends(get_db)):
+def create_member(member: MemberCreate, db: Session = Depends(get_db), userr = Depends(get_current_user)):
     repository = MemberRepository(db)
     
     try:
@@ -47,6 +70,7 @@ def create_member(member: MemberCreate, db: Session = Depends(get_db)):
             height = member.height,
             target_weight = member.target_weight,
             user_id = member.user_id
+            # user_id = userr.id
         )
         
         db.commit()

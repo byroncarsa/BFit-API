@@ -5,6 +5,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from app.core.db import get_db
 from .schemas import (UserPublic, UserCreate, UserUpdate)
 from .repository import UserRepository
+from app.core.security import oauth2_scheme, get_current_user
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -37,7 +38,7 @@ def read_user(
     
 # # Create User
 @router.post("", response_model=UserPublic, status_code=status.HTTP_201_CREATED)
-def create_user(user: UserCreate, db: Session = Depends(get_db)):
+def create_user(user: UserCreate, db: Session = Depends(get_db), userr = Depends(get_current_user)):
     repository = UserRepository(db)
     
     try:
@@ -65,7 +66,8 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
 def update_user(
     user_id: Annotated[int, Path(title="The ID of the user to be edited", ge= 1)], 
     data: UserUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    userr = Depends(get_current_user)
 ):  
     repository = UserRepository(db)
     user = repository.get(user_id)
@@ -86,7 +88,7 @@ def update_user(
 
 # Delete User
 @router.delete("/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_user(user_id: int, db: Session = Depends(get_db)):
+def delete_user(user_id: int, db: Session = Depends(get_db), userr = Depends(get_current_user)):
     repository = UserRepository(db)
     user = repository.get(user_id)
     
@@ -99,3 +101,8 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
     except SQLAlchemyError:
         db.rollback()
         raise HTTPException(status_code=500, detail="error deleting user")
+    
+    
+@router.get("/secure")
+def secure_endpoint(token: str = Depends(oauth2_scheme)):
+    return {"message": "Acceso con token", "token_recibido": token}
