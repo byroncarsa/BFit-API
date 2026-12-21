@@ -12,7 +12,7 @@ class WeightORM(Base):
     __tablename__ = "weights"
     
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-    weight: Mapped[float] = mapped_column(Float, nullable=False)
+    weight: Mapped[float] = mapped_column(Float, nullable=True)
     measured_on: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     
     member_id: Mapped[int] = mapped_column(ForeignKey("members.id"), index=True)

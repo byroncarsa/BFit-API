@@ -13,10 +13,10 @@ class MemberORM(Base):
     __tablename__ = "members"
     
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    name: Mapped[str] = mapped_column(String(100), nullable=True)
     birth_date: Mapped[datetime] = mapped_column(DateTime, nullable=False)
-    height: Mapped[float] = mapped_column(Float, nullable=False)
-    target_weight: Mapped[float] = mapped_column(Float, nullable=True)
+    height: Mapped[float] = mapped_column(Float, nullable=True)
+    target_weight: Mapped[float] = mapped_column(Float, nullable=False)
     
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     user: Mapped["UserORM"] = relationship(back_populates="members")
