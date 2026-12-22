@@ -41,7 +41,7 @@ def create_weight(weight: WeightCreate, db: Session = Depends(get_db)):
     repository = WeightRepository(db)
     
     try:
-        weight = repository.creat_weight(
+        weight = repository.create_weight(
             weight = weight.weight,
             measured_on = weight.measured_on,
             member_id = weight.member_id

@@ -37,11 +37,11 @@ def read_progress_photo(
 
 # Create Progress photo
 @router.post("", response_model=ProgressPhotoPublic, status_code=status.HTTP_201_CREATED)
-def create_weight(progress_photo: ProgressPhotoCreate, db: Session = Depends(get_db)):
+def create_progress_photo(progress_photo: ProgressPhotoCreate, db: Session = Depends(get_db)):
     repository = ProgressPhotoRepository(db)
     
     try:
-        progress_photo = repository.creat_progress_photo(
+        progress_photo = repository.create_progress_photo(
             storage_key = progress_photo.storage_key,
             taken_on = progress_photo.taken_on,
             pose = progress_photo.pose,

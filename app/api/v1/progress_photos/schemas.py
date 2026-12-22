@@ -13,7 +13,7 @@ class ProgressPhotoPublic(ProgressPhotoBase):
     model_config = ConfigDict(from_attributes=True)
 
 class ProgressPhotoCreate(ProgressPhotoBase):
-    progress_photo_id: int
+    member_id: int
 
 class ProgressPhotoUpdate(ProgressPhotoBase):
     pass

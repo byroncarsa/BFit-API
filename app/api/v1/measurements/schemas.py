@@ -17,6 +17,7 @@ class MeasurementBase(BaseModel):
     
 class MeasurementPublic(MeasurementBase):
     id: int
+    member_id: int
     model_config = ConfigDict(from_attributes=True)
 
 class MeasurementCreate(MeasurementBase):

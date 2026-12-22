@@ -6,7 +6,7 @@ from fastapi import Query
 from datetime import datetime
 from app.models import UserORM, MemberORM, WeightORM, ProgressPhotoORM
 
-class WeightRepository:
+class ProgressPhotoRepository:
     def __init__(self, db: Session):
         self.db = db
         
@@ -26,7 +26,7 @@ class WeightRepository:
         return progress_photo
 
 
-    def creat_progress_photo(self, storage_key: str, taken_on: datetime, pose: str, created_at: datetime) -> ProgressPhotoORM:
+    def create_progress_photo(self, storage_key: str, taken_on: datetime, pose: str, created_at: datetime) -> ProgressPhotoORM:
         progress_photo = ProgressPhotoORM(
             storage_key = storage_key,
             taken_on = taken_on,

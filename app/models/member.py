@@ -8,6 +8,8 @@ from app.core.db import Base
 if TYPE_CHECKING:
     from .user import UserORM
     from .weight import WeightORM
+    from .measurement import MeasurementORM
+    from .progress_photo import ProgressPhotoORM
 
 class MemberORM(Base):
     __tablename__ = "members"
@@ -21,4 +23,6 @@ class MemberORM(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     user: Mapped["UserORM"] = relationship(back_populates="members")
     weights: Mapped[list["WeightORM"]] = relationship(back_populates="member")
+    measurements: Mapped[list["MeasurementORM"]] = relationship(back_populates="member")
+    progress_photos: Mapped[list["ProgressPhotoORM"]] = relationship(back_populates="member")
     

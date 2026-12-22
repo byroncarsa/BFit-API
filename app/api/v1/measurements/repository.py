@@ -26,7 +26,7 @@ class MeasurementRepository:
         return measurement
 
 
-    def creat_measurement(
+    def create_measurement(
         self, 
         measured_on: datetime, 
         chest: float, 
@@ -42,7 +42,7 @@ class MeasurementRepository:
         right_calf: float,
         member_id: int
     ) -> MeasurementORM:
-        weight = MeasurementORM(
+        measurement = MeasurementORM(
             measured_on = measured_on,
             chest = chest,
             waist = waist,
@@ -57,10 +57,10 @@ class MeasurementRepository:
             right_calf = right_calf,
             member_id = member_id
         ) 
-        self.db.add(weight)
+        self.db.add(measurement)
         self.db.flush()
-        self.db.refresh(weight)
-        return weight
+        self.db.refresh(measurement)
+        return measurement
     
     
     def update_measurement(self, measurement: MeasurementORM, updates: dict) -> MeasurementORM:

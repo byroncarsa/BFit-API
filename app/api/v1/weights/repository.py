@@ -26,7 +26,7 @@ class WeightRepository:
         return weight
 
 
-    def creat_weight(self, weight: float, measured_on: datetime, member_id: int) -> WeightORM:
+    def create_weight(self, weight: float, measured_on: datetime, member_id: int) -> WeightORM:
         weight = WeightORM(
             weight = weight,
             measured_on = measured_on,

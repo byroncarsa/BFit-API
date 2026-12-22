@@ -21,7 +21,7 @@ def read_measurements(
 
 
 # Read Measurement
-@router.get("/measurement_id}", response_model=MeasurementPublic)
+@router.get("/{measurement_id}", response_model=MeasurementPublic)
 def read_measurement(
     measurement_id: Annotated[int, Path(title="Id of measurement to find", ge=1)], 
     db: Session = Depends(get_db)
@@ -30,31 +30,31 @@ def read_measurement(
     measurement = repository.get(measurement_id)
     
     if not measurement:
-        raise HTTPException(status_code=404, detail="measurement not found")
+        raise HTTPException(status_code=404, detail="Measurement not found")
         
     return MeasurementPublic.model_validate(measurement, from_attributes=True)
     
 
 # Create Measurement
 @router.post("", response_model=MeasurementPublic, status_code=status.HTTP_201_CREATED)
-def create_measurementt(weight: MeasurementPublic, db: Session = Depends(get_db)):
+def create_measurementt(measurement: MeasurementCreate, db: Session = Depends(get_db)):
     repository = MeasurementRepository(db)
     
     try:
-        measurement = repository.creat_measurement(
-            measured_on = weight.measured_on,
-            chest = weight.chest,
-            waist = weight.waist,
-            hip = weight.hip,
-            left_arm = weight.left_arm,
-            waright_armist = weight.right_arm,
-            left_forearm = weight.left_forearm,
-            right_foreamr = weight.right_foreamr,
-            left_thigh = weight.left_thigh,
-            right_thigh = weight.right_thigh,
-            left_calf = weight.left_calf,
-            right_calf = weight.right_calf,
-            member_id = weight.member_id
+        measurement = repository.create_measurement(
+            measured_on = measurement.measured_on,
+            chest = measurement.chest,
+            waist = measurement.waist,
+            hip = measurement.hip,
+            left_arm = measurement.left_arm,
+            right_arm = measurement.right_arm,
+            left_forearm = measurement.left_forearm,
+            right_foreamr = measurement.right_foreamr,
+            left_thigh = measurement.left_thigh,
+            right_thigh = measurement.right_thigh,
+            left_calf = measurement.left_calf,
+            right_calf = measurement.right_calf,
+            member_id = measurement.member_id
         )
         
         db.commit()
@@ -65,28 +65,28 @@ def create_measurementt(weight: MeasurementPublic, db: Session = Depends(get_db)
         raise HTTPException(status_code=500, detail="Error creating the measurement")
 
 
-# # Update Weight
-# @router.put("/{weight_id}", response_model=WeightPublic)
-# def update_weight(
-#     weight_id: Annotated[int, Path(title="The ID of the weight to edit", ge= 1)], 
-#     data: WeightUpdate,
-#     db: Session = Depends(get_db)
-# ):  
-#     repository = WeightRepository(db)
-#     weight = repository.get(weight_id)
+# Update Measurements
+@router.put("/{measurement_id}", response_model=MeasurementPublic)
+def update_measurement(
+    measurement_id: Annotated[int, Path(title="The ID of the measurement to edit", ge= 1)], 
+    data: MeasurementUpdate,
+    db: Session = Depends(get_db)
+):  
+    repository = MeasurementRepository(db)
+    measurement = repository.get(measurement_id)
     
-#     if not weight:
-#         raise HTTPException(status_code=404, detail="Weight not found")
+    if not measurement:
+        raise HTTPException(status_code=404, detail="Measurement not found")
     
-#     try:
-#         updates = data.model_dump(exclude_unset=True)
-#         weight = repository.update_weight(weight, updates)
-#         db.commit()
-#         db.refresh(weight)
-#         return weight
-#     except SQLAlchemyError:
-#         db.rollback()
-#         raise HTTPException(status_code=500, detail="Error creating the weight")
+    try:
+        updates = data.model_dump(exclude_unset=True)
+        measurement = repository.update_measurement(measurement, updates)
+        db.commit()
+        db.refresh(measurement)
+        return measurement
+    except SQLAlchemyError:
+        db.rollback()
+        raise HTTPException(status_code=500, detail="Error creating the measurement")
     
 
 # Delete Measurement
@@ -103,4 +103,4 @@ def delete_measurement(measurement_id: int,  db: Session = Depends(get_db)):
         db.commit()
     except SQLAlchemyError:
         db.rollback()
-        raise HTTPException(status_code=500, detail="error deleting measurement")
+        raise HTTPException(status_code=500, detail="Error deleting measurement")
