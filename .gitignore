@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
-/database.db
+/bfit.db
 .env
 /insert.sql
 app/media/
